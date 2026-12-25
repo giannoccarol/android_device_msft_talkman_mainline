@@ -5,10 +5,10 @@
 #
 """Makes the recovery zip of the mainline build.
 
-make-zip.py <product out> <bootchain of device/msft/talkman> <version> <zip>
+make-zip.py <product out> <folder with the LK of the 950> <version> <zip>
 
 Takes super.img (sparse), boot.img and system/build.prop from the product
-directory, the LK from the 3.10 device tree, the TWRP from recovery/ and the
+directory, the LK from lk/talkman of the installer, the TWRP from recovery/ and the
 backup of the add-ons from vendor/lineage. Pieces of 256 MiB, each compressed on
 its own: the busybox of the recovery cannot read zip files past 4 GiB.
 
@@ -30,11 +30,9 @@ from concurrent.futures import ThreadPoolExecutor
 PIECE_MB = 256
 SYSTEM_SIZE = 3221225472
 # The recoveries that get replaced, <size>:<sha256>: twrp.img of the official
-# installer, twrp-cityman-a16.img of the 3.10 builds and the older
-# recovery/twrp-cityman.img of this one
-TWRP_OLD = ("35651584:02a9c3105f50033dbb72b9948befe9be74299ee2ca1b09ea594e40ad168b9704",
-            "18530304:35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233",
-            "18501632:e20a6649519361c4830f6933a7861e18ac5ee4195f4759a2842b1e64942f9aa8")
+# installer and twrp-talkman-a17.img of the 3.10 build
+TWRP_OLD = ("19595264:34cd5a3c1f340f767d38acb3da885af98861e3a9cdf0edf2ac1d3a14633e33b4",
+            "18706432:4a9f0906a40d4c673145dc7643aeb1088e857f9b607d8011cef48d045ae3c27e")
 
 
 def chunks_of(path):
