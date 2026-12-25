@@ -169,34 +169,6 @@
             "LogLevel": 1
         },
         {
-            "Name": "cpu1-thermal",
-            "Type": "CPU",
-            "HotThreshold": [
-                "NAN",
-                85,
-                90,
-                "NAN",
-                "NAN",
-                95,
-                110
-            ],
-            "HotHysteresis": [
-                0,
-                3,
-                3,
-                0,
-                0,
-                3,
-                3
-            ],
-            "VrThreshold": "NAN",
-            "Multiplier": 0.001,
-            "Monitor": false,
-            "PollingDelay": 10000,
-            "PassiveDelay": 2000,
-            "LogLevel": 1
-        },
-        {
             "Name": "cpu2-thermal",
             "Type": "CPU",
             "HotThreshold": [
@@ -282,62 +254,6 @@
         },
         {
             "Name": "cpu5-thermal",
-            "Type": "CPU",
-            "HotThreshold": [
-                "NAN",
-                72,
-                76,
-                80,
-                85,
-                95,
-                110
-            ],
-            "HotHysteresis": [
-                0,
-                3,
-                3,
-                3,
-                3,
-                3,
-                3
-            ],
-            "VrThreshold": "NAN",
-            "Multiplier": 0.001,
-            "Monitor": false,
-            "PollingDelay": 10000,
-            "PassiveDelay": 2000,
-            "LogLevel": 1
-        },
-        {
-            "Name": "cpu6-thermal",
-            "Type": "CPU",
-            "HotThreshold": [
-                "NAN",
-                72,
-                76,
-                80,
-                85,
-                95,
-                110
-            ],
-            "HotHysteresis": [
-                0,
-                3,
-                3,
-                3,
-                3,
-                3,
-                3
-            ],
-            "VrThreshold": "NAN",
-            "Multiplier": 0.001,
-            "Monitor": false,
-            "PollingDelay": 10000,
-            "PassiveDelay": 2000,
-            "LogLevel": 1
-        },
-        {
-            "Name": "cpu7-thermal",
             "Type": "CPU",
             "HotThreshold": [
                 "NAN",

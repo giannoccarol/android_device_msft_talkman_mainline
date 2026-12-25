@@ -5,7 +5,7 @@
 #
 """Makes the recovery zip of the mainline build.
 
-make-zip.py <product out> <bootchain of device/msft/cityman> <version> <zip>
+make-zip.py <product out> <bootchain of device/msft/talkman> <version> <zip>
 
 Takes super.img (sparse), boot.img and system/build.prop from the product
 directory, the LK from the 3.10 device tree, the TWRP from recovery/ and the
@@ -134,7 +134,7 @@ def proto(field, value):
 
 def metadata(props):
     """What the zip holds, as text and as an OtaMetadata message."""
-    devices = ["cityman", "cityman_mainline"]
+    devices = ["talkman", "talkman_mainline"]
     build, incremental, date, sdk, patch = (props["ro." + name] for name in (
         "system.build.fingerprint", "build.version.incremental", "build.date.utc",
         "build.version.sdk", "build.version.security_patch"))
@@ -144,7 +144,7 @@ def metadata(props):
         ("post-security-patch-level", patch), ("post-timestamp", date),
         ("pre-device", ",".join(devices))))
     before = b"".join(proto(1, device) for device in devices)
-    after = (proto(1, "cityman_mainline") + proto(2, build) + proto(3, incremental) +
+    after = (proto(1, "talkman_mainline") + proto(2, build) + proto(3, incremental) +
              proto(4, int(date)) + proto(5, sdk) + proto(6, patch))
     return text, proto(1, 2) + proto(5, before) + proto(6, after)
 
@@ -170,7 +170,7 @@ def main():
     read = lambda *p: open(os.path.join(*p), "rb").read()
     boot = read(out, "boot.img")
     lk = read(bootchain, "emmc_appsboot.mbn")
-    twrp = read(here, "..", "recovery", "twrp-cityman.img")
+    twrp = read(here, "..", "recovery", "twrp-talkman.img")
     assert boot[:8] == twrp[:8] == b"ANDROID!"
     props = dict(line.split("=", 1) for line in
                  read(out, "system", "build.prop").decode().splitlines()

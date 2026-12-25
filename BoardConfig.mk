@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/msft/cityman_mainline
+DEVICE_PATH := device/msft/talkman_mainline
 
 # Inherit from mainline/qcom-common
 include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
@@ -14,7 +14,7 @@ $(call soong_config_set,minigbm_upstream,platform,msm)
 # A/B
 AB_OTA_UPDATER := false
 
-# Architecture: same CPU variant as device/msft/cityman, so both products share
+# Architecture: same CPU variant as device/msft/talkman, so both products share
 # their native objects when they are built in one tree
 TARGET_CPU_VARIANT := cortex-a53
 TARGET_2ND_CPU_VARIANT := cortex-a53
@@ -29,7 +29,7 @@ BOARD_KERNEL_CMDLINE := \
     $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS) \
     $(filter-out binder.impl=rust,$(MAINLINE_COMMON_KERNEL_PARAMS)) \
     $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
-    androidboot.hardware=cityman_mainline \
+    androidboot.hardware=talkman_mainline \
     androidboot.verifiedbootstate=orange \
     binder.impl=c \
     fbcon=logo-pos:center,logo-count:1 \
@@ -46,7 +46,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_MESA3D_VULKAN_DRIVERS += freedreno
 BOARD_MESA3D_MESON_ARGS += -Dfreedreno-vk-a4xx=true
 
-# Kernel: prebuilt Image.gz with the cityman DTB appended. lk2nd loads the
+# Kernel: prebuilt Image.gz with the talkman DTB appended. lk2nd loads the
 # Image at 0 and the DTB at 0x2500000 and ignores the header addresses.
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_KERNEL_MIXED_MODE := false
@@ -69,9 +69,9 @@ BOARD_SUPER_PARTITION_BLOCK_DEVICES := system
 BOARD_SUPER_PARTITION_METADATA_DEVICE := system
 BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3221225472
 BOARD_SUPER_PARTITION_SIZE := $(BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE)
-BOARD_SUPER_PARTITION_GROUPS := cityman_dynpart
-BOARD_CITYMAN_DYNPART_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) - 4194304)
-BOARD_CITYMAN_DYNPART_PARTITION_LIST := system vendor
+BOARD_SUPER_PARTITION_GROUPS := talkman_dynpart
+BOARD_TALKMAN_DYNPART_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) - 4194304)
+BOARD_TALKMAN_DYNPART_PARTITION_LIST := system vendor
 
 # The cache partition is /metadata, as in the 3.10 build. /cache is a folder and
 # not a link into /data: the Updater app may not follow that
@@ -91,7 +91,7 @@ BOARD_RAMDISK_USE_LZ4 := true
 
 # Recovery: TWRP stays in its partition
 TARGET_NO_RECOVERY := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab/fstab.cityman_mainline
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab/fstab.talkman_mainline
 
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

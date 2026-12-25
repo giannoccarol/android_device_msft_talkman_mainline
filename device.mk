@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/msft/cityman_mainline
+DEVICE_PATH := device/msft/talkman_mainline
 
 # Inherit options from mainline/qcom-common
 TARGET_QCOM_SOC := msm8994
@@ -57,7 +57,7 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/camera/ipa/ov13860-cpp-wnr.bin:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/vs6955-cpp-wnr.bin \
     $(DEVICE_PATH)/camera/cityman-camera-features.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/cityman-camera-features.xml \
     frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
-    vendor/msft/cityman/proprietary/vendor/firmware/cpp_firmware_v1_8_0.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/qcom/msm8994/cpp_firmware_v1_8_0.fw
+    vendor/msft/talkman/proprietary/vendor/firmware/cpp_firmware_v1_8_0.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/qcom/msm8994/cpp_firmware_v1_8_0.fw
 
 # Preview buffers take the packed layout the camera writes, so the frames are
 # not copied
@@ -89,30 +89,32 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_COPY_FILES += \
     frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
-    $(DEVICE_PATH)/audio/audio.cityman_mainline.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio.cityman_mainline.xml \
+    $(DEVICE_PATH)/audio/audio.talkman_mainline.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio.talkman_mainline.xml \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.mdt \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b00 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b01:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b01 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b02:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b02 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b03:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b03 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b04:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b04 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b06:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b06 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b08:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b08 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b09:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b09 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b10:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b10 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b11:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b11 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b12:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b12 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b14:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b14 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b16:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b16 \
-    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b17:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b17 \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_General_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_General_cal.acdb \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Global_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Global_cal.acdb \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Handset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Handset_cal.acdb \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Headset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Headset_cal.acdb \
-    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.mdt \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b00 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b01:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b01 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b02:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b02 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b03:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b03 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b04:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b04 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b05:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b05 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b06:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b06 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b07:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b07 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b08:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b08 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b09:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b09 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b10:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b10 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b11:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b11 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b12:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b12 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b13:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b13 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b14:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b14 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b15:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b15 \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_General_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_General_cal.acdb \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Global_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Global_cal.acdb \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Handset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Handset_cal.acdb \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Headset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Headset_cal.acdb \
+    vendor/msft/talkman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb
 
 # Apps of the 3.10 build: performance profiles and camera button (CitymanParts),
 # and the Arco camera app (prebuilt release, updatable from GitHub)
@@ -179,8 +181,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(foreach d,$(TARGET_COPY_OUT_RAMDISK)/lib/firmware $(TARGET_COPY_OUT_VENDOR)/firmware,\
         $(DEVICE_PATH)/prebuilt/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin:$(d)/ath10k/QCA6174/hw3.0/firmware-6.bin \
-        vendor/msft/cityman/proprietary/vendor/firmware/bdwlan30.bin:$(d)/ath10k/QCA6174/hw3.0/board.bin \
-        vendor/msft/cityman/proprietary/vendor/firmware/venus.mbn:$(d)/venus.mbn) \
+        vendor/msft/talkman/proprietary/vendor/firmware/bdwlan30.bin:$(d)/ath10k/QCA6174/hw3.0/board.bin \
+        vendor/msft/talkman/proprietary/vendor/firmware/venus.mbn:$(d)/venus.mbn) \
     external/wireless-regdb/regulatory.db:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/regulatory.db \
     external/wireless-regdb/regulatory.db.p7s:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/regulatory.db.p7s \
     $(foreach f,nvm_00440302.bin rampatch_00440302.bin,\
@@ -252,10 +254,10 @@ PRODUCT_PACKAGES += \
 
 # Init
 PRODUCT_PACKAGES += \
-    fstab.cityman_mainline \
-    fstab.cityman_mainline.ramdisk \
-    init.cityman_mainline.rc \
-    ueventd.cityman_mainline.rc \
+    fstab.talkman_mainline \
+    fstab.talkman_mainline.ramdisk \
+    init.talkman_mainline.rc \
+    ueventd.talkman_mainline.rc \
     zram.rc
 
 PRODUCT_COPY_FILES += \
@@ -290,41 +292,20 @@ PRODUCT_PACKAGES += \
     libprotobuf-cpp-lite-cityman-drm
 
 PRODUCT_COPY_FILES += \
-    vendor/msft/cityman/proprietary/vendor/lib/mediadrm/libwvdrmengine.so:$(TARGET_COPY_OUT_VENDOR)/lib/mediadrm/libwvdrmengine.so
+    vendor/msft/talkman/proprietary/vendor/lib/mediadrm/libwvdrmengine.so:$(TARGET_COPY_OUT_VENDOR)/lib/mediadrm/libwvdrmengine.so
 
-# Modem: the firmware of the 3.10 build and the remote EFS storage, read only
+# Modem: the firmware stays in the modem partition, where the installer of the
+# 3.10 build puts it (fstab, ueventd). Here the remote EFS storage, read only
 # (mainline/qcom-common installs none for msm8994)
 PRODUCT_PACKAGES += \
     qrtr-cfg \
     rmtfs \
     rmtfs.rc
 
-PRODUCT_COPY_FILES += \
-    vendor/msft/cityman/proprietary/system/etc/firmware/mba.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/mba.b00 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b00 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b01:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b01 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b03:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b03 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b04:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b04 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b05:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b05 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b06:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b06 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b07:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b07 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b08:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b08 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b09:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b09 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b10:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b10 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b11:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b11 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b12:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b12 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b13:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b13 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b14:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b14 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b18:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b18 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b19:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b19 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b20:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b20 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b22:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b22 \
-    vendor/msft/cityman/proprietary/system/etc/firmware/modem.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.mdt
-
 # Power: the performance profiles, linked into the power HAL
 $(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(DEVICE_PATH)/power:libperfmgr-ext-cityman)
 
-# Page size: the kernel uses 4 KB pages. Same values as device/msft/cityman, see
+# Page size: the kernel uses 4 KB pages. Same values as device/msft/talkman, see
 # TARGET_CPU_VARIANT
 PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 4096
 PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := false
@@ -336,7 +317,7 @@ PRODUCT_COPY_FILES += \
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
-# Screen density: 1440x2560 at 5.7"
+# Screen density: 1440x2560 at 5.2"
 PRODUCT_VENDOR_PROPERTIES += \
     ro.sf.lcd_density=564
 
@@ -345,7 +326,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-subhal-impl-1.0 \
-    sensors.cityman_mainline
+    sensors.talkman_mainline
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \

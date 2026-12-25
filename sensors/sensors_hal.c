@@ -1,5 +1,5 @@
 /*
- * Cityman (Lumia 950 XL RM-1085) legacy sensors HAL, from the Talkman one.
+ * Lumia 950 (Talkman) legacy sensors HAL.
  *
  *   f9927000.i2c  AK09912 @ 0x0c, ZPA2326 @ 0x5c, ICM-20648 @ 0x68
  *   f9963000.i2c  QPDS-T900 / APDS-9930 @ 0x39

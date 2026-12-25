@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-firmware_directories /vendor/firmware/
+firmware_directories /vendor/firmware/ /mnt/vendor/modem/image/
 
 # The sensors HAL reads its chips over i2c-dev
 /dev/i2c-*                0660   system     system

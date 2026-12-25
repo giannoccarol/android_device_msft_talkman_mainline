@@ -4,14 +4,14 @@
 //
 
 prebuilt_etc {
-    name: "init.cityman_mainline.rc",
-    src: "init.cityman_mainline.rc",
+    name: "init.talkman_mainline.rc",
+    src: "init.talkman_mainline.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
 
 prebuilt_etc {
-    name: "ueventd.cityman_mainline.rc",
-    src: "ueventd.cityman_mainline.rc",
+    name: "ueventd.talkman_mainline.rc",
+    src: "ueventd.talkman_mainline.rc",
     vendor: true,
 }

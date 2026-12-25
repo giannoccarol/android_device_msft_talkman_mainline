@@ -8,6 +8,8 @@ import /vendor/etc/init/hw/init.mainline.qcom.rc
 on fs
     # Wi-Fi and Bluetooth addresses of this phone, read only
     mkdir /mnt/vendor/dpp 0500 root root
+    # and the firmware of its modem
+    mkdir /mnt/vendor/modem 0500 root root
 
     # Mount everything that does not require fsck
     mount_all --early
@@ -76,13 +78,13 @@ on boot
     setprop vendor.thermal.link_ready 1
 
     # Background work stays on the Cortex-A53 cluster
-    write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/foreground/cpus 0-2,4-7
-    write /dev/cpuset/foreground_window/cpus 0-2,4-7
+    write /dev/cpuset/top-app/cpus 0-5
+    write /dev/cpuset/foreground/cpus 0-2,4-5
+    write /dev/cpuset/foreground_window/cpus 0-2,4-5
     write /dev/cpuset/background/cpus 0-1
     write /dev/cpuset/system-background/cpus 0-2
     write /dev/cpuset/restricted/cpus 0-1
-    write /dev/cpuset/camera-daemon/cpus 0-7
+    write /dev/cpuset/camera-daemon/cpus 0-5
 
     # with less CPU time and a lower clock than what is on the screen (from the
     # OnePlus 2 tree of davigamer987)

@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# Installs the mainline build on a Lumia 950 XL from the recovery. Called as
+# Installs the mainline build on a Lumia 950 from the recovery. Called as
 # update-binary <version> <output fd> <zip>. The zip is made by make-zip.py.
 #
 #   super.NN.gz   pieces of super.img (raw, without the empty end)
@@ -51,13 +51,13 @@ unzip -o -q "$ZIP" install.conf bootchain.sh map-super.sh backuptool.sh backupto
 . "$T/install.conf"
 
 ui "LineageOS $VERSION on the mainline kernel"
-ui "for the Lumia 950 XL"
+ui "for the Lumia 950"
 
 # --- Checks: the right phone, the right partitions, no data of another ROM
 
 [ -e "$BLK/DPP" ] || fail "this is not a Lumia (no DPP partition)"
 soc=$(cat "${CITYMAN_SOC:-/sys/devices/soc0/soc_id}" 2>/dev/null)
-[ "$soc" = 207 ] || fail "this zip is for the Lumia 950 XL only (SoC ${soc:-unknown}, expected 207)"
+[ "$soc" = 251 ] || fail "this zip is for the Lumia 950 only (SoC ${soc:-unknown}, expected 251)"
 [ "$(size_of "$BLK/system")" = "$SYSTEM_SIZE" ] ||
 	fail "the system partition is not $SYSTEM_SIZE bytes"
 [ "$(size_of "$BLK/boot")" -ge "$(size_of "$T/boot.img")" ] || fail "the boot partition is too small"
@@ -90,7 +90,7 @@ has_data() {
 	return $found
 }
 
-# The model in the factory data, such as RM-1085
+# The model in the factory data, such as RM-1104
 model() {
 	d=${CITYMAN_DPP:-$T/dpp}
 	mkdir -p "$d"
@@ -148,8 +148,8 @@ elif has_data; then
 	# Never started on the model with two SIM cards. Its owner has to choose that,
 	# an update offered by the phone is not enough
 	case "$3:$(model)" in
-	@*:*RM-1116*)
-		fail "this build was never tried on the Dual SIM model (RM-1116): calls and data may not work, and going back needs Format Data. Restart the phone to keep the build you have. To try this one all the same, choose Install and the zip in /data/lineageos_updates."
+	@*:*RM-1118*)
+		fail "this build was never tried on the Dual SIM model (RM-1118): calls and data may not work, and going back needs Format Data. Restart the phone to keep the build you have. To try this one all the same, choose Install and the zip in /data/lineageos_updates."
 		;;
 	esac
 	ui "Updating from the build with the 3.10 kernel, the data stays."

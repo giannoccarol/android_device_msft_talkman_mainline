@@ -6,7 +6,7 @@
             "Values": [
                 "960000",
                 "1248000",
-                "1555200"
+                "1440000"
             ],
             "DefaultIndex": 2,
             "ResetOnInit": true
@@ -15,12 +15,11 @@
             "Name": "CPULittleClusterMinFreq",
             "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
             "Values": [
-                "1344000",
                 "1248000",
                 "960000",
                 "384000"
             ],
-            "DefaultIndex": 3,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -30,7 +29,7 @@
                 "960000",
                 "1248000",
                 "1440000",
-                "1632000"
+                "1824000"
             ],
             "DefaultIndex": 3,
             "ResetOnInit": true
@@ -50,9 +49,9 @@
             "Name": "GPUMinFreq",
             "Path": "/sys/class/devfreq/fdb00000.gpu/min_freq",
             "Values": [
-                "510000000",
+                "490000000",
                 "450000000",
-                "305000000",
+                "300000000",
                 "27000000"
             ],
             "DefaultIndex": 3,
@@ -63,8 +62,8 @@
             "Path": "/dev/cpuset/top-app/cpus",
             "Values": [
                 "0-3",
-                "0-5",
-                "0-7"
+                "0-4",
+                "0-5"
             ],
             "DefaultIndex": 2,
             "ResetOnInit": true
@@ -74,8 +73,8 @@
             "Path": "/dev/cpuset/foreground/cpus",
             "Values": [
                 "0-3",
-                "0-2,4-5",
-                "0-2,4-7"
+                "0-2,4",
+                "0-2,4-5"
             ],
             "DefaultIndex": 2,
             "ResetOnInit": true
@@ -85,8 +84,8 @@
             "Path": "/dev/cpuset/foreground_window/cpus",
             "Values": [
                 "0-3",
-                "0-2,4-5",
-                "0-2,4-7"
+                "0-2,4",
+                "0-2,4-5"
             ],
             "DefaultIndex": 2,
             "ResetOnInit": true
@@ -171,7 +170,7 @@
             "PowerHint": "LAUNCH",
             "Node": "CPULittleClusterMinFreq",
             "Duration": 1500,
-            "Value": "1344000"
+            "Value": "1248000"
         },
         {
             "PowerHint": "LAUNCH",
@@ -189,7 +188,7 @@
             "PowerHint": "LAUNCH",
             "Node": "GPUMinFreq",
             "Duration": 1500,
-            "Value": "510000000"
+            "Value": "490000000"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -279,19 +278,19 @@
             "PowerHint": "PROFILE_BALANCED",
             "Node": "TopAppCpus",
             "Duration": 0,
-            "Value": "0-5"
+            "Value": "0-4"
         },
         {
             "PowerHint": "PROFILE_BALANCED",
             "Node": "ForegroundCpus",
             "Duration": 0,
-            "Value": "0-2,4-5"
+            "Value": "0-2,4"
         },
         {
             "PowerHint": "PROFILE_BALANCED",
             "Node": "ForegroundWindowCpus",
             "Duration": 0,
-            "Value": "0-2,4-5"
+            "Value": "0-2,4"
         },
         {
             "PowerHint": "PROFILE_PERFORMANCE",
@@ -303,7 +302,7 @@
             "PowerHint": "PROFILE_PERFORMANCE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "305000000"
+            "Value": "300000000"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
@@ -333,7 +332,7 @@
             "PowerHint": "INTERACTIVE",
             "Node": "CPULittleClusterMinFreq",
             "Duration": 800,
-            "Value": "1344000"
+            "Value": "1248000"
         },
         {
             "PowerHint": "INTERACTIVE",

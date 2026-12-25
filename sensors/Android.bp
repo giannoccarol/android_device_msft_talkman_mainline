@@ -4,7 +4,7 @@
 //
 
 cc_library_shared {
-    name: "sensors.cityman_mainline",
+    name: "sensors.talkman_mainline",
     relative_install_path: "hw",
     srcs: ["sensors_hal.c"],
     header_libs: ["libhardware_headers"],

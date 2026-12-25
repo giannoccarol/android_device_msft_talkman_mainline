@@ -4,8 +4,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    lineage_cityman_mainline:$(LOCAL_DIR)/lineage_cityman_mainline.mk
+    lineage_talkman_mainline:$(LOCAL_DIR)/lineage_talkman_mainline.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_cityman_mainline-userdebug \
-    lineage_cityman_mainline-eng
+    lineage_talkman_mainline-userdebug \
+    lineage_talkman_mainline-eng

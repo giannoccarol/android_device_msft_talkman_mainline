@@ -1,50 +1,41 @@
-# LineageOS 24 on the mainline kernel for the Lumia 950 XL (cityman)
+# LineageOS 24 on the mainline kernel for the Lumia 950 (talkman)
 
-Device tree of `lineage_cityman_mainline`: Android 17 on Linux 7.3. It takes the
-place of the
-[build with the 3.10 kernel](https://github.com/giannoccarol/android_device_msft_cityman),
-which it updates without losing the data. It starts from davigamer987's OnePlus 2
-tree, the same SoC (MSM8994), with the hardware of the Lumia in the place of the
-OnePlus. The builds are in the
-[releases](https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases).
+Device tree of `lineage_talkman_mainline`: Android 17 on Linux 7.3. It is a branch of
+the [one of the Lumia 950 XL](https://github.com/giannoccarol/android_device_msft_cityman_mainline),
+with the smaller chip (MSM8992) and what the board has of its own. The build that the
+phone has today, with the 3.10 kernel, is
+[android_device_msft_talkman](https://github.com/giannoccarol/android_device_msft_talkman).
 
-Display, touch, GPU (OpenGL ES 3.1 and Vulkan 1.3), Wi-Fi, mobile data, calls over
-VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C and on a Qi pad, NFC, hardware
-video decoding and encoding, protected video with Widevine L3, thermal limits, double tap to wake, the always-on display,
-system suspend and the microSD card work, with SELinux enforcing. The animations are
-as smooth as those of the 3.10 build on the same phone, and most apps open sooner. Both
-cameras take pictures and videos, with colours still to be judged in good light. The
-Wi-Fi stays connected while the phone sleeps, and works as a hotspot on 2.4 and 5 GHz.
-The USB port transfers files, shares the network and takes accessories. The GPS gets a
-fix outdoors.
+**It has never been started on a phone yet.** Nothing here is known to work.
 
-Written but not tried with the real thing yet: the second SIM of the RM-1116, wired and
-Bluetooth headsets, wall chargers, USB devices, monitors and docks on the
-USB-C port, streaming apps. The iris camera is missing.
+What differs from the 950 XL:
 
-An update from the 3.10 build of the same Android keeps the data, from the recovery
-or from the Updater app, and so does an update of this one. The Google apps stay if
-they fit: the zip measures them before it writes anything. From the Updater app it does
-not go on by itself on an RM-1116. Going back to the 3.10 build needs a Format Data. The
-remote storage of the modem (the EFS partitions) is opened read only.
+- six CPU cores, two of them Cortex-A57, with their own clocks and voltages;
+- the Adreno 418, with 512 KiB of memory of its own;
+- the Wi-Fi module on the other PCIe port;
+- the ADSP firmware, the video firmware and the calibration of the Wi-Fi module;
+- the modem firmware, read from the `modem` partition;
+- battery, temperature limits, power profile and performance hints.
+
+The cameras are off: the image processor is an older one (VFE 4.4) that the driver does
+not know yet.
 
 ## How it is built
 
-- Kernel: [giannoccarol/linux](https://github.com/giannoccarol/linux/tree/lineage-24-cityman),
-  branch `lineage-24-cityman`, built apart and copied to
-  `prebuilt/Image.gz-dtb` with its device tree appended.
+- Kernel: [giannoccarol/linux](https://github.com/giannoccarol/linux), branch
+  `lineage-24-talkman`, built apart and copied to `prebuilt/Image.gz-dtb` with its
+  device tree appended.
 - `prebuilt/firmware`: `ath10k/QCA6174/hw3.0/firmware-6.bin` and
   `qca/{nvm,rampatch}_00440302.bin` from
   [linux-firmware](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git).
   Neither is kept in this repository.
-- `vendor/msft/cityman` for the calibration of the Wi-Fi module, the ADSP
+- `vendor/msft/talkman` for the calibration of the Wi-Fi module, the ADSP and video
   firmware and the audio calibration databases.
 - `system` and `vendor` are logical partitions in a `super` written over the
   `system` partition. The partition table does not change.
-- `profiles`: the code each app uses when it starts, recorded on the phone with
+- `profiles`: the code each app uses when it starts, recorded on the Lumia 950 XL with
   `profiles/collect.sh` and compiled with the build.
-- `installer`: the zip for the recovery. It checks the phone, brings an old LK
-  and TWRP up to date, and keeps the Google apps through an update.
+- `installer`: the zip for the recovery.
 - `drm`: protobuf as it was in Android 8.1, which the Widevine library of the
   3.10 build needs, and the script that builds it.
 
@@ -82,8 +73,11 @@ This tree is mostly the work of others:
   the mainline HALs and the kernel configs.
 - The Wi-Fi HAL in `wifi/hal` is the one of the Android emulator (**AOSP**), with
   the country passed on to the kernel.
-- **sonic011gamer**, **EpicLPer**, djokcho, j0sh1x and
-  [Android4Lumia950](https://github.com/Android4Lumia950): the Lumia kernel
+- **Konrad Dybcio** and **Gustave Monce** for the first device trees of the two
+  Lumias in the mainline kernel; **sonic011gamer** for the panel of the Lumia 950,
+  its display controller settings and its battery; **EpicLPer** for the first picture
+  on that screen with a 7.x kernel and for the Wi-Fi supply; with djokcho, j0sh1x and
+  [Android4Lumia950](https://github.com/Android4Lumia950) for the Lumia kernel
   bring-up, 3.10 and mainline, and the firmware package.
 - **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
   **Google** for the Pixel thermal HAL and for protobuf, in `drm` as it is in
@@ -97,4 +91,4 @@ This tree is mostly the work of others:
 - **LineageOS** and the **Android Open Source Project**.
 
 The full list for the kernel is in its
-[README](https://github.com/giannoccarol/linux/blob/lineage-24-cityman/.github/README.md).
+[README](https://github.com/giannoccarol/linux/blob/lineage-24-talkman/.github/README.md).

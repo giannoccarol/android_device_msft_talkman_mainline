@@ -4,8 +4,8 @@
 //
 
 prebuilt_etc {
-    name: "fstab.cityman_mainline",
-    src: "fstab.cityman_mainline",
+    name: "fstab.talkman_mainline",
+    src: "fstab.talkman_mainline",
     vendor: true,
     ramdisk_available: true,
 }

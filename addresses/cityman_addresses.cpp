@@ -9,7 +9,7 @@
 // empty DPP gets local addresses made from its serial number.
 //
 // The DPP names the model too: the one with two SIM slots has its property set
-// here, and init.cityman_mainline.rc turns the second one on.
+// here, and init.talkman_mainline.rc turns the second one on.
 
 #define LOG_TAG "cityman_addresses"
 
@@ -64,7 +64,7 @@ std::optional<Address> FromDpp(const std::string& name, size_t offset) {
     return a;
 }
 
-// The line "TYPE: RM-1116" of the factory data: a Lumia 950 XL Dual SIM
+// The line "TYPE: RM-1118" of the factory data: a Lumia 950 Dual SIM
 bool HasTwoSims() {
     std::string content;
     if (!ReadFileToString(kProductPath, &content)) {
@@ -73,7 +73,7 @@ bool HasTwoSims() {
     }
     size_t type = content.find("TYPE:");
     if (type == std::string::npos) return false;
-    return content.substr(type, content.find_first_of("\r\n", type) - type).find("RM-1116") !=
+    return content.substr(type, content.find_first_of("\r\n", type) - type).find("RM-1118") !=
            std::string::npos;
 }
 
