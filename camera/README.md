@@ -3,6 +3,11 @@
 libcamera with the hardware image processor of the MSM8994 (CAMSS, VFE 4.6), as made by davigamer987 for the
 OnePlus 2 (https://github.com/msm8994-mainline). The Lumia parts are the two sensors, the lens and what is here.
 
+The MSM8992 of the Lumia 950 has a VFE 4.4, which that work does not cover yet. Until it does, libcamera takes the raw
+frames of the sensors and makes the picture on the GPU (`simple` pipeline and software image processor): slower, without
+noise reduction and lens shading. `softisp/` has its settings, taken from the two tuning files below: black level,
+exposure targets, white balance, colour matrices and focus. The table is for the hardware image processor.
+
 | File | What it is | Source |
 | --- | --- | --- |
 | `ipa/imx230.yaml`, `ipa/vs6955.yaml` | exposure, white balance, colours and focus | colour matrices, colours of white and limits of the greys from the calibration of the camera modules; layout and the other values from davigamer987 |

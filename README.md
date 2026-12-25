@@ -17,8 +17,9 @@ What differs from the 950 XL:
 - the modem firmware, read from the `modem` partition;
 - battery, temperature limits, power profile and performance hints.
 
-The cameras are off: the image processor is an older one (VFE 4.4) that the driver does
-not know yet.
+The cameras have never taken a picture. The image processor is an older one (VFE 4.4):
+the driver only hands over the raw frames of the sensors so far, in a kernel of its own,
+and libcamera makes the picture out of them on the GPU ([camera](camera/README.md)).
 
 ## How it is built
 

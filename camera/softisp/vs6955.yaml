@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: CC0-1.0
+%YAML 1.1
+---
+# Lumia 950 front camera (VS6955) on the software image processor. The values are
+# those of ../ipa/vs6955.yaml, from the calibration of the camera module
+version: 1
+algorithms:
+  - BlackLevel:
+      # 64 of 1023, on 16 bits
+      blackLevel: 4096
+  - Agc:
+      relativeLuminanceTarget: [ 0, 0.227, 100000, 0.227 ]
+      AeConstraintMode:
+        Normal:
+          lower:
+            qLo: 0.0
+            qHi: 0.6
+            yTarget: [ 0, 0.07, 100000, 0.07 ]
+      AeExposureMode:
+        Normal:
+          exposureTime: [ 33333, 66667 ]
+          gain: [ 8.0, 8.0 ]
+  - Awb:
+      algorithm: grey
+      colourGains:
+        - ct: 2000
+          gains: [ 0.5517, 3.2000 ]
+        - ct: 2500
+          gains: [ 0.6615, 2.4857 ]
+        - ct: 2833
+          gains: [ 0.7574, 2.0812 ]
+        - ct: 3333
+          gains: [ 0.8920, 1.6731 ]
+        - ct: 4000
+          gains: [ 1.0000, 1.3990 ]
+        - ct: 5000
+          gains: [ 1.0535, 1.2865 ]
+        - ct: 6500
+          gains: [ 1.2133, 0.9961 ]
+        - ct: 7500
+          gains: [ 1.2610, 0.9209 ]
+        - ct: 10000
+          gains: [ 1.3264, 0.8339 ]
+  - Ccm:
+      ccms:
+        - ct: 2850   # A
+          ccm: [ 1.894608, -0.420303, -0.474304, -0.522003, 1.548798, -0.026794, -0.323700, -1.355804, 2.679504 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 4000   # TL84
+          ccm: [ 2.252701, -1.092102, -0.160599, -0.535797, 1.679398, -0.143600, -0.087708, -1.244904, 2.332611 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 5000   # D50
+          ccm: [ 2.133392, -0.697800, -0.435593, -0.563904, 1.651901, -0.087997, -0.140106, -1.168396, 2.308502 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 6500   # D65
+          ccm: [ 1.952499, -0.595200, -0.357300, -0.454300, 1.586105, -0.131805, -0.031097, -0.820206, 1.851303 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 7500   # D75
+          ccm: [ 1.896896, -0.578598, -0.318298, -0.412994, 1.591995, -0.179001, -0.016098, -0.692902, 1.709000 ]
+          offsets: [ 0, 0, 0 ]
+  - Adjust:
+...

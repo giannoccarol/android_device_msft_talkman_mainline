@@ -50,6 +50,17 @@ PRODUCT_PACKAGES += \
     camss_ipa_proxy \
     ipa_camss
 
+# The kernel driver only gives the raw frames of the sensors on the MSM8992 so far:
+# libcamera makes the picture out of them on the GPU (camera/softisp)
+PRODUCT_PACKAGES += \
+    ipa_softisp \
+    libcamera_ipa_softisp_uncalibrated.yaml \
+    softisp_ipa_proxy
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/camera/softisp/imx230.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/softisp/imx230.yaml \
+    $(DEVICE_PATH)/camera/softisp/vs6955.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/softisp/vs6955.yaml
+
 PRODUCT_COPY_FILES += \
     $(foreach f,$(notdir $(wildcard $(DEVICE_PATH)/camera/ipa/*)),\
         $(DEVICE_PATH)/camera/ipa/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/$(f)) \

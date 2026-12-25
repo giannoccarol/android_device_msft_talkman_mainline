@@ -7,3 +7,6 @@ allow camss_ipa_proxy hal_camera_default:unix_stream_socket { read write getattr
 allow camss_ipa_proxy dmabuf_system_heap_device:chr_file r_file_perms;
 
 allow camss_ipa_proxy hal_camera_default:unix_dgram_socket { read write };
+
+# softisp_ipa_proxy: statistics and settings are in memory shared by the camera HAL
+allow camss_ipa_proxy hal_camera_default:memfd_file { getattr map read write };

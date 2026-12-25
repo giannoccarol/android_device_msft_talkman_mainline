@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: CC0-1.0
+%YAML 1.1
+---
+# Lumia 950 rear camera (IMX230) on the software image processor. The values are
+# those of ../ipa/imx230.yaml, from the calibration of the camera module
+version: 1
+algorithms:
+  - BlackLevel:
+      # 64 of 1023, on 16 bits
+      blackLevel: 4096
+  - Agc:
+      relativeLuminanceTarget: [ 0, 0.204, 100000, 0.204 ]
+      AeConstraintMode:
+        Normal:
+          lower:
+            qLo: 0.0
+            qHi: 0.6
+            yTarget: [ 0, 0.07, 100000, 0.07 ]
+      AeExposureMode:
+        Normal:
+          exposureTime: [ 33333, 66667 ]
+          gain: [ 8.0, 8.0 ]
+  - Awb:
+      algorithm: grey
+      colourGains:
+        - ct: 2000
+          gains: [ 0.8393, 3.7106 ]
+        - ct: 2500
+          gains: [ 1.0893, 2.9087 ]
+        - ct: 2833
+          gains: [ 1.2427, 2.4857 ]
+        - ct: 3333
+          gains: [ 1.3990, 2.1331 ]
+        - ct: 4000
+          gains: [ 1.5516, 1.8416 ]
+        - ct: 5000
+          gains: [ 1.7182, 1.5901 ]
+        - ct: 6500
+          gains: [ 1.9395, 1.3333 ]
+        - ct: 7500
+          gains: [ 2.1155, 1.1797 ]
+        - ct: 10000
+          gains: [ 2.2655, 1.0756 ]
+  - Ccm:
+      ccms:
+        - ct: 2850   # A
+          ccm: [ 2.099106, -0.662003, -0.437103, -0.551804, 1.960098, -0.408295, -0.293503, -1.801300, 3.094803 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 4000   # TL84
+          ccm: [ 2.112595, -1.077301, -0.035294, -0.417496, 1.708496, -0.291000, -0.027405, -1.186996, 2.214401 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 5000   # D50
+          ccm: [ 2.011200, -0.715302, -0.295898, -0.464905, 1.840912, -0.376007, -0.119003, -1.193298, 2.312302 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 6500   # D65
+          ccm: [ 2.109100, -0.828995, -0.280106, -0.389206, 1.808105, -0.418900, -0.030502, -1.101593, 2.132095 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 7500   # D75
+          ccm: [ 2.084091, -0.844696, -0.239395, -0.331696, 1.784790, -0.453094, -0.019302, -0.973801, 1.993103 ]
+          offsets: [ 0, 0, 0 ]
+  - Adjust:
+  - Af:
+      # The modules focus at infinity from code 909 lying flat, less when the
+      # lens hangs, and at the nearest distance at 1452
+      infinity: 860
+      macro: 1452
+      macroDioptres: 10.0
+      coarseStep: 74
+      fineStep: 18
+...
