@@ -295,12 +295,13 @@ PRODUCT_COPY_FILES += \
     vendor/msft/talkman/proprietary/vendor/lib/mediadrm/libwvdrmengine.so:$(TARGET_COPY_OUT_VENDOR)/lib/mediadrm/libwvdrmengine.so
 
 # Modem: the firmware stays in the modem partition, where the installer of the
-# 3.10 build puts it (fstab, ueventd). Here the remote EFS storage, read only
+# 3.10 build puts it (fstab). Here the remote EFS storage, read only
 # (mainline/qcom-common installs none for msm8994)
 PRODUCT_PACKAGES += \
     qrtr-cfg \
     rmtfs \
-    rmtfs.rc
+    rmtfs.rc \
+    talkman_modem_firmware
 
 # Power: the performance profiles, linked into the power HAL
 $(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(DEVICE_PATH)/power:libperfmgr-ext-cityman)

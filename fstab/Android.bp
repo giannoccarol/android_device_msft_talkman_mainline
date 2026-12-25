@@ -9,3 +9,11 @@ prebuilt_etc {
     vendor: true,
     ramdisk_available: true,
 }
+
+// The kernel looks for the modem firmware in modem/ of its firmware folder
+install_symlink {
+    name: "talkman_modem_firmware",
+    vendor: true,
+    installed_location: "firmware/modem",
+    symlink_target: "/mnt/vendor/modem/image",
+}

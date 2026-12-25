@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The modem firmware, from the modem partition through /vendor/firmware/modem
+allow kernel mnt_vendor_file:dir search;
+allow kernel vendor_modem_firmware_file:system firmware_load;
+r_dir_file(kernel, vendor_modem_firmware_file)
