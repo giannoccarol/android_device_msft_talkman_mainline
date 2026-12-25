@@ -76,7 +76,9 @@ This tree is mostly the work of others:
 - **Konrad Dybcio** and **Gustave Monce** for the first device trees of the two
   Lumias in the mainline kernel; **sonic011gamer** for the panel of the Lumia 950,
   its display controller settings and its battery; **EpicLPer** for the first picture
-  on that screen with a 7.x kernel and for the Wi-Fi supply; with djokcho, j0sh1x and
+  on that screen with a 7.x kernel and for the Wi-Fi supply, and for finding, on a
+  Lumia 950 XL, that the ROM did not declare the OpenGL ES Extension Pack, which some
+  games ask for; with djokcho, j0sh1x and
   [Android4Lumia950](https://github.com/Android4Lumia950) for the Lumia kernel
   bring-up, 3.10 and mainline, and the firmware package.
 - **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
