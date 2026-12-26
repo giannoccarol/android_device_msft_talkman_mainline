@@ -16,7 +16,7 @@ gain up.
   gen-vfe44.py state STATE OUT.bin WIDTHxHEIGHT ORDER BLACK WB MESH.txt [CROP]
   gen-vfe44.py noise NOISE OUT SET...
 
-ORDER, WB, MESH and CROP as in gen-isp-records.py; BLACK: R,Gb,Gr,B at 12 bits.
+ORDER, WB, MESH and CROP as in gen-isp-records.py; BLACK: R,Gb,B,Gr at 12 bits.
 OUT: the files are OUT-0.bin, OUT-1.bin and so on, one for each SET.
 """
 import importlib.util

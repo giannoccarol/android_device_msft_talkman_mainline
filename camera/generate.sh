@@ -45,13 +45,15 @@ cpp ipa/imx230-cpp.yaml imx230.noise "$2/0AEACA05.dcc" "rear camera (IMX230)"
 cpp ipa/vs6955-cpp.yaml vs6955.noise "$2/0A214000.dcc" "front camera (VS6955)"
 
 # The VFE 4.4 of the MSM8992 (Lumia 950): the same cameras, with the state that the
-# 3.10 build of that phone wrote. The black is at 12 bits.
+# 3.10 build of that phone wrote. The black is at 12 bits, in the order R, Gb, B, Gr. The
+# greens of the rear camera differ: with one value for both, dark pictures have thin columns.
 gen44() { python3 -I gen-vfe44.py "$@"; }
-BLACK=256,256,256,256
+BLACK=257,257,257,255
 WB=1.97,1.76
 gen44 state vfe44/imx230.state ipa-vfe44/imx230-5344x3744.bin 5344x3744 RGGB $BLACK $WB imx230.mesh
 gen44 state vfe44/imx230.state ipa-vfe44/imx230-5344x3008.bin 5344x3008 RGGB $BLACK $WB imx230.mesh 0,0.0983,1,0.8034
 gen44 state vfe44/imx230.state ipa-vfe44/imx230-2672x1872.bin 2672x1872 RGGB $BLACK $WB imx230.mesh
+BLACK=256,256,256,256
 WB=1.70,1.60
 gen44 state vfe44/vs6955.state ipa-vfe44/vs6955-2600x1944.bin 2600x1944 GRBG $BLACK $WB vs6955.mesh
 gen44 state vfe44/vs6955.state ipa-vfe44/vs6955-1304x972.bin 1304x972 GRBG $BLACK $WB vs6955.mesh
