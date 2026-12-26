@@ -278,19 +278,19 @@
             "PowerHint": "PROFILE_BALANCED",
             "Node": "TopAppCpus",
             "Duration": 0,
-            "Value": "0-4"
+            "Value": "0-5"
         },
         {
             "PowerHint": "PROFILE_BALANCED",
             "Node": "ForegroundCpus",
             "Duration": 0,
-            "Value": "0-2,4"
+            "Value": "0-2,4-5"
         },
         {
             "PowerHint": "PROFILE_BALANCED",
             "Node": "ForegroundWindowCpus",
             "Duration": 0,
-            "Value": "0-2,4"
+            "Value": "0-2,4-5"
         },
         {
             "PowerHint": "PROFILE_PERFORMANCE",
