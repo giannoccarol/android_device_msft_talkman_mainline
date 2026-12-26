@@ -8,7 +8,8 @@ with the smaller chip (MSM8992) and what the board has of its own. The build wit
 
 **It runs on a Lumia 950 (RM-1104) since 26 December 2026**, installed from the Updater app over the
 3.10 build, with the data kept, and it starts in 34 seconds. Screen, touch, Wi-Fi, Bluetooth, both cameras, torch,
-hardware video, sensors, NFC and sleep work, with SELinux enforcing. With a SIM (Iliad) there are 4G, mobile data,
+hardware video, sensors, NFC and sleep work, with SELinux enforcing. The animations are as smooth as those of the
+950 XL, and 4K videos play on time. With a SIM (Iliad) there are 4G, mobile data,
 calls and messages. Without one the phone finds a cell for emergency calls. The builds are in the
 [releases](https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases).
 
@@ -26,7 +27,7 @@ What differs from the 950 XL:
 
 The image processor of the cameras is an older one (VFE 4.4), with code of its own in the kernel
 driver and in libcamera. It takes video and still pictures from both cameras, and exposure, white balance
-and focus settle by themselves
+and focus settle by themselves, tuned by the calibration of the two modules and still to be judged by daylight
 ([camera](camera/README.md)).
 
 [Aurora Store](prebuilts/AuroraStore/README.md) comes with the build: it installs the apps of
@@ -50,6 +51,12 @@ Google Play without a Google account and without the Google apps.
 - `installer`: the zip for the recovery.
 - `drm`: protobuf as it was in Android 8.1, which the Widevine library of the
   3.10 build needs, and the script that builds it.
+- Keys: a build tree with its own in `vendor/lineage-priv/keys`, made as in the
+  [guide of LineageOS](https://wiki.lineageos.org/signing_builds), signs the system
+  with them, and the published builds do since the second one of 2026-12-26. Without
+  them the public test keys of Android are used. An update from one to the other
+  keeps the data. The zip itself is always signed with the test key, the only one
+  that the Updater app of the earlier builds takes.
 
 ## Credits
 
