@@ -8,9 +8,12 @@ with the smaller chip (MSM8992) and what the board has of its own. The build wit
 
 **It runs on a Lumia 950 (RM-1104) since 26 December 2026**, installed from the Updater app over the
 3.10 build, with the data kept, and it starts in 34 seconds. Screen, touch, Wi-Fi, Bluetooth, both cameras, torch,
-hardware video, sensors, NFC, sleep and the modem work, with SELinux enforcing: without a SIM it finds a cell for
-emergency calls. Not tried yet: calls, messages and mobile data, the sound heard by somebody, a real monitor or dock,
-GPS in the open air, the RM-1118 with its two SIM slots.
+hardware video, sensors, NFC and sleep work, with SELinux enforcing. With a SIM (Iliad) there are 4G, mobile data,
+calls and messages. Without one the phone finds a cell for emergency calls. The builds are in the
+[releases](https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases).
+
+Not tried yet: the loudspeaker in a call, headsets, a real monitor or dock, GPS in the open air, the Google apps, the
+RM-1118 with its two SIM slots.
 
 What differs from the 950 XL:
 
