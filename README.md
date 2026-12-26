@@ -6,7 +6,9 @@ with the smaller chip (MSM8992) and what the board has of its own. The build tha
 phone has today, with the 3.10 kernel, is
 [android_device_msft_talkman](https://github.com/giannoccarol/android_device_msft_talkman).
 
-**It has never been started on a phone yet.** Nothing here is known to work.
+**Android has not been started on a phone yet.** The kernel has, from memory and with a small
+shell (26 December 2026): it starts every time, and display, GPU, eMMC, touch, Wi-Fi, modem,
+audio processor, video decoder and both cameras answer as they should there.
 
 What differs from the 950 XL:
 
@@ -17,9 +19,9 @@ What differs from the 950 XL:
 - the modem firmware, read from the `modem` partition;
 - battery, temperature limits, power profile and performance hints.
 
-The cameras have never taken a picture. The image processor is an older one (VFE 4.4):
-the driver only hands over the raw frames of the sensors so far, in a kernel of its own,
-and libcamera makes the picture out of them on the GPU ([camera](camera/README.md)).
+The image processor of the cameras is an older one (VFE 4.4). The kernel driver runs it, with
+pictures of both cameras at 30 frames per second from a small test program. libcamera has the
+code for it and has not run on the phone yet ([camera](camera/README.md)).
 
 ## How it is built
 

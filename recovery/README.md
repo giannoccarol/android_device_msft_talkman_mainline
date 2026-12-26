@@ -28,7 +28,8 @@ kernel offers it, and the 3.10 kernel of the recovery cannot mount the data afte
 SHA-256 of `twrp-talkman.img`:
 `1f7a9877ab0dfc62517da1941c117908f358712a8fa6856dbb16df046f66f475`
 
-It has not been started on a phone yet.
+Started from memory on a Lumia 950 with the 3.10 build (26 December 2026): it mounts the data and
+the cache, and finds system and vendor. With the mainline build on the phone it has not been tried yet.
 
 ## Credits
 
