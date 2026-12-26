@@ -79,7 +79,7 @@ This tree is mostly the work of others:
   its display controller settings and its battery; **EpicLPer** for the first picture
   on that screen with a 7.x kernel and for the Wi-Fi supply, and for finding, on a
   Lumia 950 XL, that the ROM did not declare the OpenGL ES Extension Pack, which some
-  games ask for; with djokcho, j0sh1x and
+  games ask for, and which settings keep the GPU going; with djokcho, j0sh1x and
   [Android4Lumia950](https://github.com/Android4Lumia950) for the Lumia kernel
   bring-up, 3.10 and mainline, and the firmware package.
 - **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
