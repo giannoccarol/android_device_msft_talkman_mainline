@@ -16,7 +16,7 @@ gain up.
   gen-vfe44.py state STATE OUT.bin WIDTHxHEIGHT ORDER BLACK WB MESH.txt [CROP]
   gen-vfe44.py noise NOISE OUT SET...
 
-ORDER, WB, MESH and CROP as in gen-isp-records.py; BLACK: R,Gr,Gb,B at 12 bits.
+ORDER, WB, MESH and CROP as in gen-isp-records.py; BLACK: R,Gb,Gr,B at 12 bits.
 OUT: the files are OUT-0.bin, OUT-1.bin and so on, one for each SET.
 """
 import importlib.util
@@ -39,6 +39,9 @@ BANKS = {0x01: 0x02, 0x03: 0x16, 0x04: 0x17, 0x09: 0x0a, 0x0b: 0x0c, 0x0d: 0x0e,
 
 # The processing blocks; scalers, crops and statistics are the driver's
 MODULES = 0xc27a7017
+# Noise is for the post-processor to take away: the adaptive Bayer filter is off. The
+# filter that takes the colours from the darks was off in the 3.10 build already
+BAYER_FILTER = 1 << 31
 
 # Luma and chroma from RGB, and what the chroma keeps for each hue: the plain
 # ones of the VFE 4.6 state, that the colour matrices of the modules were tried with
@@ -170,7 +173,7 @@ def make_state(args):
         recs += [[DMI32, 0x100 | b, words] for b in (bank, BANKS[bank])]
     recs += [[DMI64, 0x100 | b, [0] * 512] for b in (0x07, 0x08, 0x11)]
     recs += [[WRITE, off, words] for off, words in sorted(regs.items())]
-    recs.append([MASK, 0x018, [MODULES, MODULES]])
+    recs.append([MASK, 0x018, [MODULES, MODULES & ~BAYER_FILTER]])
     vfe46.save(out, VERSION, recs)
 
 

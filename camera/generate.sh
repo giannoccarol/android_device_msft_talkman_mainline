@@ -11,16 +11,21 @@
 set -e
 cd "$(dirname "$0")"
 BASE="$1/ov13860-4224x3120.bin"
-BLACK=1024,1024,1024,1024
 gen() { python3 -I gen-isp-records.py "$BASE" "$@"; }
 
-# Rear, IMX230. The 16:9 mode reads the middle 3008 of 3744 lines.
+# Black of R, Gb, Gr and B at 14 bits, measured on frames of 0.1 ms
+
+# Rear, IMX230: at the highest gain of the sensor, where it shows the most. The 16:9 mode
+# reads the middle 3008 of 3744 lines.
+BLACK=1031,1031,1023,1029
 WB=1.97,1.76
 gen ipa/imx230-5344x3744.bin 5344x3744 RGGB $BLACK $WB imx230.mesh
 gen ipa/imx230-5344x3008.bin 5344x3008 RGGB $BLACK $WB imx230.mesh 0,0.0983,1,0.8034
 gen ipa/imx230-2672x1872.bin 2672x1872 RGGB $BLACK $WB imx230.mesh
 
-# Front, VS6955. Eight pixels of every line are not picture.
+# Front, VS6955. It never goes below 64 of 1023, so the mean of a dark frame is higher than
+# its black. Eight pixels of every line are not picture.
+BLACK=1024,1024,1024,1024
 WB=1.70,1.60
 gen ipa/vs6955-2600x1944.bin 2600x1944 GRBG $BLACK $WB vs6955.mesh
 gen ipa/vs6955-1304x972.bin 1304x972 GRBG $BLACK $WB vs6955.mesh
@@ -34,24 +39,27 @@ lsc ipa/imx230.lsc "$2/0AEACA05.dcc" imx230.falloff 0.75 \
 lsc ipa/vs6955.lsc "$2/0A214000.dcc" vs6955.mesh 0.85 \
 	2300=18 3000=18 4100=19 5000=0 6500=3 7500=6
 
-# The VFE 4.4 of the MSM8992 (Lumia 950): the same cameras, with the state and
-# the noise reduction that the 3.10 build of that phone wrote.
+# Noise reduction and sharpening of the finished pictures
+cpp() { python3 -I gen-calibration.py cpp "$@"; }
+cpp ipa/imx230-cpp.yaml imx230.noise "$2/0AEACA05.dcc" "rear camera (IMX230)"
+cpp ipa/vs6955-cpp.yaml vs6955.noise "$2/0A214000.dcc" "front camera (VS6955)"
+
+# The VFE 4.4 of the MSM8992 (Lumia 950): the same cameras, with the state that the
+# 3.10 build of that phone wrote. The black is at 12 bits.
 gen44() { python3 -I gen-vfe44.py "$@"; }
 BLACK=256,256,256,256
 WB=1.97,1.76
 gen44 state vfe44/imx230.state ipa-vfe44/imx230-5344x3744.bin 5344x3744 RGGB $BLACK $WB imx230.mesh
 gen44 state vfe44/imx230.state ipa-vfe44/imx230-5344x3008.bin 5344x3008 RGGB $BLACK $WB imx230.mesh 0,0.0983,1,0.8034
 gen44 state vfe44/imx230.state ipa-vfe44/imx230-2672x1872.bin 2672x1872 RGGB $BLACK $WB imx230.mesh
-gen44 noise vfe44/imx230.noise ipa-vfe44/imx230-dn 0 1 2 3 4 5
 WB=1.70,1.60
 gen44 state vfe44/vs6955.state ipa-vfe44/vs6955-2600x1944.bin 2600x1944 GRBG $BLACK $WB vs6955.mesh
 gen44 state vfe44/vs6955.state ipa-vfe44/vs6955-1304x972.bin 1304x972 GRBG $BLACK $WB vs6955.mesh
-gen44 noise vfe44/vs6955.noise ipa-vfe44/vs6955-dn 0 1 1 2 2 3
 
 # The rest of the tuning is the one of the same modules on the 950 XL
 for cam in imx230 vs6955; do
 	cp ipa/$cam.lsc ipa-vfe44/
-	cp ipa/ov13860-cpp-wnr.bin ipa-vfe44/$cam-cpp-wnr.bin
-	sed -e "s/ov13860-dn/$cam-dn/" -e "s/Lumia 950 XL/Lumia 950/" -e "s/VFE 4\\.6/VFE 4.4/" \
-	    -e "s/rear camera of the OnePlus 2, to start from/3.10 build/" ipa/$cam.yaml > ipa-vfe44/$cam.yaml
+	for f in $cam $cam-cpp; do
+		sed -e "s/Lumia 950 XL/Lumia 950/" -e "s/VFE 4\\.6/VFE 4.4/" ipa/$f.yaml > ipa-vfe44/$f.yaml
+	done
 done

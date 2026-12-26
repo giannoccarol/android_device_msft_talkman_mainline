@@ -13,8 +13,8 @@ The geometry is the one of libcamera's Base::writeGeometry().
 
   gen-isp-records.py BASE.bin OUT.bin WIDTHxHEIGHT ORDER BLACK WB MESH.txt [CROP]
 
-ORDER: colours of the first two lines, as RGGB. BLACK: R,Gr,Gb,B at 14 bits. WB: the R,B gains of daylight, where the white
-balance starts from. MESH.txt: 4 x 221 gains (R, Gr, Gb, B; 13 rows of
+ORDER: colours of the first two lines, as RGGB. BLACK: R,Gb,Gr,B at 14 bits, Gb being the
+green next to blue. WB: the R,B gains of daylight, where the white balance starts from. MESH.txt: 4 x 221 gains (R, Gr, Gb, B; 13 rows of
 17). CROP: X,Y,W,H, the part of the mesh the mode reads, in fractions of it.
 """
 import struct
@@ -109,29 +109,19 @@ def white_balance(regs, red, blue):
                        int(round(128 / blue)) << 15 | int(round(128 / red))])
 
 
-# Tone curve: linear light in, output of 255. Above the middle as the 3.10 build;
-# the one of the base falls to black below 4 % and hides whatever is in the shade.
-TONE = [(0, 0), (.005, 6), (.01, 13), (.02, 26), (.04, 47), (.08, 78), (.18, 122),
-        (.35, 171), (.5, 199), (.7, 227), (.85, 243), (1, 255)]
+# Tone curve: light to this power, straight between 255 levels
+GAMMA = 0.45
 
 
 def tone_table(steps, bits):
-    """Steps of value | (next - value) << bits. Monotone cubic
-    (Fritsch-Carlson) through the points."""
-    x, y = zip(*TONE)
-    n = len(x)
-    h = [b - a for a, b in zip(x, x[1:])]
-    d = [(b - a) / w for a, b, w in zip(y, y[1:], h)]
-    m = [d[0]] + [3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i])
-                  for i in range(1, n - 1)] + [d[-1]]
-    out = []
-    for step in range(steps + 1):
-        v = step / steps
-        i = next(k for k in range(n - 1) if v <= x[k + 1])
-        t = (v - x[i]) / h[i]
-        out.append(round(((2 * t**3 - 3 * t * t + 1) * y[i] + (t**3 - 2 * t * t + t) * h[i] * m[i] +
-                          (3 * t * t - 2 * t**3) * y[i + 1] + (t**3 - t * t) * h[i] * m[i + 1]) / 255 * ((1 << bits) - 1)))
-    assert all(b >= a for a, b in zip(out, out[1:]))
+    """Steps of value | (next - value) << bits"""
+    def shown(light):
+        at = min(light * 256, 255)
+        level = min(int(at), 254)
+        a, b = (level / 255) ** GAMMA, ((level + 1) / 255) ** GAMMA
+        return a + (b - a) * (at - level)
+
+    out = [round(shown(step / steps) * ((1 << bits) - 1)) for step in range(steps + 1)]
     return [a | (b - a) << bits for a, b in zip(out, out[1:])]
 
 
@@ -237,6 +227,10 @@ def main():
     colour_order(regs, order)
     linearisation(regs, [int(x) for x in black.split(",")])
     tone_curve(regs)
+    # Noise is for the post-processor to take away: the filter of the raw picture is
+    # off, and the one that takes the colours from the darks
+    regs.mask(0x40, 1 << 7, 0)
+    regs.mask(0x48, 1 << 6, 0)
     white_balance(regs, *[float(x) for x in wb.split(",")])
     crop = [float(x) for x in sys.argv[8].split(",")] if len(sys.argv) > 8 else (0, 0, 1, 1)
     shading(regs, load_mesh(mesh), crop)

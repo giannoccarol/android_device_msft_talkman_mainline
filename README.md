@@ -29,6 +29,9 @@ driver and in libcamera. It takes video and still pictures from both cameras, an
 and focus settle by themselves
 ([camera](camera/README.md)).
 
+[Aurora Store](prebuilts/AuroraStore/README.md) comes with the build: it installs the apps of
+Google Play without a Google account and without the Google apps.
+
 ## How it is built
 
 - Kernel: [giannoccarol/linux](https://github.com/giannoccarol/linux), branch
