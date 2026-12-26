@@ -115,9 +115,9 @@ TONE = [(0, 0), (.005, 6), (.01, 13), (.02, 26), (.04, 47), (.08, 78), (.18, 122
         (.35, 171), (.5, 199), (.7, 227), (.85, 243), (1, 255)]
 
 
-def tone_curve(regs):
-    """512 steps of value | (next - value) << 14, the same for the three colours
-    and both banks. Monotone cubic (Fritsch-Carlson) through the points."""
+def tone_table(steps, bits):
+    """Steps of value | (next - value) << bits. Monotone cubic
+    (Fritsch-Carlson) through the points."""
     x, y = zip(*TONE)
     n = len(x)
     h = [b - a for a, b in zip(x, x[1:])]
@@ -125,18 +125,24 @@ def tone_curve(regs):
     m = [d[0]] + [3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i])
                   for i in range(1, n - 1)] + [d[-1]]
     out = []
-    for step in range(513):
-        v = step / 512
+    for step in range(steps + 1):
+        v = step / steps
         i = next(k for k in range(n - 1) if v <= x[k + 1])
         t = (v - x[i]) / h[i]
         out.append(round(((2 * t**3 - 3 * t * t + 1) * y[i] + (t**3 - 2 * t * t + t) * h[i] * m[i] +
-                          (3 * t * t - 2 * t**3) * y[i + 1] + (t**3 - t * t) * h[i] * m[i + 1]) / 255 * 16383))
+                          (3 * t * t - 2 * t**3) * y[i + 1] + (t**3 - t * t) * h[i] * m[i + 1]) / 255 * ((1 << bits) - 1)))
     assert all(b >= a for a, b in zip(out, out[1:]))
+    return [a | (b - a) << bits for a, b in zip(out, out[1:])]
+
+
+def tone_curve(regs):
+    """The same for the three colours and both banks"""
     for bank in range(0x2f, 0x35):
-        regs.table(bank, [a | (b - a) << 14 for a, b in zip(out, out[1:])])
+        regs.table(bank, tone_table(512, 14))
 
 
-def shading(regs, mesh, crop):
+def shading_tables(mesh, crop):
+    """Gains at Q10, the green one high: the tables with red and with blue"""
     def at(ch, x, y):
         x, y = min(max(x, 0), 16), min(max(y, 0), 12)
         i, j = min(int(x), 15), min(int(y), 11)
@@ -149,8 +155,19 @@ def shading(regs, mesh, crop):
           for j in range(13) for i in range(17)] for c in range(4)]
     red = [g << 13 | r for r, g in zip(t[0], t[1])]
     blue = [g << 13 | b for b, g in zip(t[3], t[2])]
+    return red, blue
+
+
+def shading(regs, mesh, crop):
+    red, blue = shading_tables(mesh, crop)
     for bank, words in ((0x1d, red), (0x21, red), (0x1e, blue), (0x22, blue)):
         regs.table(bank, words)
+
+
+def load_mesh(path):
+    v = [float(x) for x in open(path).read().split()]
+    assert len(v) == 4 * 221
+    return [v[221 * c:221 * (c + 1)] for c in range(4)]
 
 
 def ceildiv(a, b):
@@ -221,10 +238,8 @@ def main():
     linearisation(regs, [int(x) for x in black.split(",")])
     tone_curve(regs)
     white_balance(regs, *[float(x) for x in wb.split(",")])
-    v = [float(x) for x in open(mesh).read().split()]
-    assert len(v) == 4 * 221
     crop = [float(x) for x in sys.argv[8].split(",")] if len(sys.argv) > 8 else (0, 0, 1, 1)
-    shading(regs, [v[221 * c:221 * (c + 1)] for c in range(4)], crop)
+    shading(regs, load_mesh(mesh), crop)
     save(out, version, recs)
 
 
