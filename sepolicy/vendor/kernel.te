@@ -4,6 +4,4 @@
 #
 
 # The modem firmware, from the modem partition through /vendor/firmware/modem
-allow kernel mnt_vendor_file:dir search;
-allow kernel vendor_modem_firmware_file:system firmware_load;
-r_dir_file(kernel, vendor_modem_firmware_file)
+allow kernel firmware_mnt_file:system firmware_load;
