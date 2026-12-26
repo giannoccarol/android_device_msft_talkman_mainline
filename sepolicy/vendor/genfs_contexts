@@ -16,7 +16,7 @@ genfscon sysfs /devices/platform/soc@0/fe200000.remoteproc/modalias u:object_r:v
 genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/remoteproc u:object_r:vendor_sysfs_remoteproc:s0
 genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/modalias u:object_r:vendor_sysfs_remoteproc:s0
 genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/wwan u:object_r:vendor_sysfs_wwan:s0
-genfscon sysfs /devices/platform/6e80000.memory/rmtfs u:object_r:vendor_sysfs_rmtfs:s0
+genfscon sysfs /devices/platform/dd800000.memory/rmtfs u:object_r:vendor_sysfs_rmtfs:s0
 
 # Touchscreen, eMMC, thermal, USB and interrupts
 genfscon sysfs /devices/platform/soc@0/f9923000.i2c/i2c-0/0-004b u:object_r:sysfs_touchpanel:s0
