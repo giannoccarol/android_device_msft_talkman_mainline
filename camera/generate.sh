@@ -51,6 +51,7 @@ gen44 noise vfe44/vs6955.noise ipa-vfe44/vs6955-dn 0 1 1 2 2 3
 # The rest of the tuning is the one of the same modules on the 950 XL
 for cam in imx230 vs6955; do
 	cp ipa/$cam.lsc ipa-vfe44/
+	cp ipa/ov13860-cpp-wnr.bin ipa-vfe44/$cam-cpp-wnr.bin
 	sed -e "s/ov13860-dn/$cam-dn/" -e "s/Lumia 950 XL/Lumia 950/" -e "s/VFE 4\\.6/VFE 4.4/" \
 	    -e "s/rear camera of the OnePlus 2, to start from/3.10 build/" ipa/$cam.yaml > ipa-vfe44/$cam.yaml
 done
