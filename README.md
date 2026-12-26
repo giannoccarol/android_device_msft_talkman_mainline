@@ -2,15 +2,15 @@
 
 Device tree of `lineage_talkman_mainline`: Android 17 on Linux 7.3. It is a branch of
 the [one of the Lumia 950 XL](https://github.com/giannoccarol/android_device_msft_cityman_mainline),
-with the smaller chip (MSM8992) and what the board has of its own. The build that the
-phone has today, with the 3.10 kernel, is
+with the smaller chip (MSM8992) and what the board has of its own. The build with the
+3.10 kernel is
 [android_device_msft_talkman](https://github.com/giannoccarol/android_device_msft_talkman).
 
-**Android has not been started on a phone yet.** The kernel has, from memory and with a small
-shell (26 December 2026), and it starts every time. The programs and libraries of this build
-have been run from that shell: the GPU draws what a PC draws, the modem finds a cell, every
-sound path opens (in silence, nobody has heard it yet), Wi-Fi sees the networks of both bands,
-the sensors and the NFC chip answer, and video goes both ways through the codec.
+**It runs on a Lumia 950 (RM-1104) since 26 December 2026**, installed from the Updater app over the
+3.10 build, with the data kept, and it starts in 34 seconds. Screen, touch, Wi-Fi, Bluetooth, both cameras, torch,
+hardware video, sensors, NFC, sleep and the modem work, with SELinux enforcing: without a SIM it finds a cell for
+emergency calls. Not tried yet: calls, messages and mobile data, the sound heard by somebody, a real monitor or dock,
+GPS in the open air, the RM-1118 with its two SIM slots.
 
 What differs from the 950 XL:
 
@@ -22,8 +22,8 @@ What differs from the 950 XL:
 - battery, temperature limits, power profile and performance hints.
 
 The image processor of the cameras is an older one (VFE 4.4), with code of its own in the kernel
-driver and in libcamera. From the same shell, with the files of this build, libcamera takes video and
-still pictures from both cameras, and exposure, white balance and focus settle by themselves
+driver and in libcamera. It takes video and still pictures from both cameras, and exposure, white balance
+and focus settle by themselves
 ([camera](camera/README.md)).
 
 ## How it is built
