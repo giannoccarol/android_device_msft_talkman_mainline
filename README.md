@@ -19,9 +19,10 @@ What differs from the 950 XL:
 - the modem firmware, read from the `modem` partition;
 - battery, temperature limits, power profile and performance hints.
 
-The image processor of the cameras is an older one (VFE 4.4). The kernel driver runs it, with
-pictures of both cameras at 30 frames per second from a small test program. libcamera has the
-code for it and has not run on the phone yet ([camera](camera/README.md)).
+The image processor of the cameras is an older one (VFE 4.4), with code of its own in the kernel
+driver and in libcamera. From the same shell, with the files of this build, libcamera takes video and
+still pictures from both cameras, and exposure, white balance and focus settle by themselves
+([camera](camera/README.md)).
 
 ## How it is built
 
@@ -64,6 +65,8 @@ This tree is mostly the work of others:
   ([PhhIms](https://github.com/krazey/ims)) that brings VoLTE.
 - The **libcamera** project (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and
   contributors) and its Android camera HAL.
+- **AuroraOSS** (Rahul Patel, `whyorean`, and contributors) for Aurora Store, GPL-3.0-or-later,
+  which comes with the build ([prebuilts/AuroraStore](prebuilts/AuroraStore/README.md)).
 - **hraj9258** for the IMX230 register tables and the lens protocol of the
   3.10 work, which the mainline sensor and lens drivers start from.
 - **Yumi Yukimura** (me-cafebabe) for the Android builds of `glib`, `libqmi` and
