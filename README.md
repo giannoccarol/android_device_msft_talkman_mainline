@@ -7,8 +7,10 @@ phone has today, with the 3.10 kernel, is
 [android_device_msft_talkman](https://github.com/giannoccarol/android_device_msft_talkman).
 
 **Android has not been started on a phone yet.** The kernel has, from memory and with a small
-shell (26 December 2026): it starts every time, and display, GPU, eMMC, touch, Wi-Fi, modem,
-audio processor, video decoder and both cameras answer as they should there.
+shell (26 December 2026), and it starts every time. The programs and libraries of this build
+have been run from that shell: the GPU draws what a PC draws, the modem finds a cell, every
+sound path opens (in silence, nobody has heard it yet), Wi-Fi sees the networks of both bands,
+the sensors and the NFC chip answer, and video goes both ways through the codec.
 
 What differs from the 950 XL:
 
