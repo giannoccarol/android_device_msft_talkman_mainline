@@ -1,0 +1,2 @@
+# Apps and the shell can read the temperatures, as on the 3.10 build
+r_dir_file({ domain -isolated_app_all }, sysfs_thermal)
