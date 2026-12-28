@@ -218,7 +218,7 @@ fi
 # --- LK and recovery: brought up to date only when they are older
 
 ui "Checking the bootloader (LK)..."
-sh "$T/bootchain.sh" lk "$T/emmc_appsboot.mbn" "$LK_SHA256" "$LK_DATE" "$T/lk"
+sh "$T/bootchain.sh" lk "$T/emmc_appsboot.mbn" "$LK_SHA256" "$LK_DATE" "$T/lk" $LK_OLD
 case "$(cat "$T/lk" 2>/dev/null)" in
 updated)  ui "Bootloader updated. The old one is kept in aboot when there is room." ;;
 current)  ui "Bootloader already up to date." ;;

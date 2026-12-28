@@ -7,7 +7,8 @@
 # the LK is replaced only when it is exactly the one of the official installer;
 # here whenever its build date is older than the one this kernel needs.
 #
-#   bootchain.sh lk <new LK> <sha256> <date needed, YYYYMMDD> <status file>
+#   bootchain.sh lk <new LK> <sha256> <date needed, YYYYMMDD> <status file> <sha256>...
+#                         (the last ones: LKs with no date in them that it replaces)
 #   bootchain.sh recovery <new image> <sha256> <status file> <size>:<sha256>...
 #                         (the last ones: the recoveries that it replaces)
 #
@@ -33,6 +34,7 @@ lk_date() {
 
 update_lk() {
 	new=$1 new_sha=$2 need=$3 status=$4
+	shift 4
 	dev=$BLK/aboot
 	mnt=${CITYMAN_TMP:-/tmp/cityman}/aboot
 	keep=${CITYMAN_TMP:-/tmp/cityman}/lk.old
@@ -54,8 +56,11 @@ update_lk() {
 	if [ -z "$cur" ]; then umount "$mnt"; say skipped "no LK in aboot"; return; fi
 	if [ "$cur" = "$new_sha" ]; then umount "$mnt"; say current; return; fi
 	have=$(lk_date "$lk")
+	for old in "$@"; do
+		[ "$cur" != "$old" ] || have=official
+	done
 	if [ -z "$have" ]; then umount "$mnt"; say unknown "$cur"; return; fi
-	if [ "$have" -ge "$need" ]; then umount "$mnt"; say current "$have"; return; fi
+	if [ "$have" != official ] && [ "$have" -ge "$need" ]; then umount "$mnt"; say current "$have"; return; fi
 
 	# One copy in memory to put back, and one in aboot when there is room
 	cp "$lk" "$keep"

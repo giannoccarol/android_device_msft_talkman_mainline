@@ -34,6 +34,9 @@ PIECE_MB = 256
 SYSTEM_SIZE = 3221225472
 # The vendor partition of the 3.10 builds
 OEM_SIZE = 260 << 20
+# The LK of the official installer of the 950: unlike that of the 950 XL it has no
+# build date to compare
+LK_OLD = ("62fb8b73e14c5045300f3c2158d146f8a5345045152c17f61bca8d07af7cf5a2",)
 # The recoveries that get replaced, <size>:<sha256>: twrp.img of the official
 # installer and twrp-talkman-a17.img of the 3.10 build
 TWRP_OLD = ("19595264:34cd5a3c1f340f767d38acb3da885af98861e3a9cdf0edf2ac1d3a14633e33b4",
@@ -224,6 +227,7 @@ def main():
     conf = [f"VERSION='{version}'", f"SYSTEM_SIZE={SYSTEM_SIZE}",
             f"SDK={props['ro.build.version.sdk']}", f"PIECE_MB={PIECE_MB}", f"PIECES={len(pieces)}",
             f"BOOT_SHA256={sha(boot)}", f"LK_SHA256={sha(lk)}", f"LK_DATE={date}",
+            f"LK_OLD='{' '.join(LK_OLD)}'",
             f"OEM_SHA256={sha(oem)}", f"OEM_SIZE={len(oem)}",
             f"SYSTEM_FREE_KB={free}", f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD='{' '.join(TWRP_OLD)}'"]
     for i, (digest, size, _) in enumerate(pieces):
