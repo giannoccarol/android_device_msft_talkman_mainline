@@ -8,10 +8,12 @@ with the smaller chip (MSM8992) and what the board has of its own. The build wit
 
 **It runs on a Lumia 950 (RM-1104) since 26 December 2026**, installed from the Updater app over the
 3.10 build, with the data kept, and it starts in 34 seconds. Screen, touch, Wi-Fi, Bluetooth, both cameras with
-their two-stage button, torch, hardware video, sensors, NFC, vibration and sleep work, with SELinux enforcing. The
+their two-stage button, torch, hardware video, sensors, vibration and sleep work, with SELinux enforcing. The
 animations are as smooth as those of the 950 XL, and 4K videos play on time. With a SIM (Iliad) there are 4G, mobile data,
 calls and messages. Without one the phone finds a cell for emergency calls. The builds are in the
 [releases](https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases).
+
+On that phone wireless charging starts and stops after a few seconds, and NFC sees a card and loses it.
 
 Not tried yet: the loudspeaker in a call, headsets, a real monitor or dock, GPS in the open air, the Google apps, the
 RM-1118 with its two SIM slots.
@@ -33,6 +35,16 @@ and focus settle by themselves, tuned by the calibration of the two modules and 
 [Aurora Store](prebuilts/AuroraStore/README.md) comes with the build: it installs the apps of
 Google Play without a Google account and without the Google apps. The browser is
 [Firefox](browser/README.md), in a partition of its own.
+
+## When it restarts by itself
+
+Android keeps the kernel log of the starts before this one, and gives it without root:
+
+    adb shell dumpsys dropbox --print SYSTEM_LAST_KMSG > kmsg.txt
+    adb logcat -b kernel -d | grep power-on
+
+The second line says why the phone was switched on and off the last time. Up to the build of 2026-12-27 the log has
+only warnings and errors, afterwards all the messages. It contains the serial number of the phone: send it in private.
 
 ## How it is built
 
