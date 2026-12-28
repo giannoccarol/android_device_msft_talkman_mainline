@@ -10,14 +10,16 @@ with the smaller chip (MSM8992) and what the board has of its own. The build wit
 3.10 build, with the data kept, and it starts in 34 seconds. Screen, touch, Wi-Fi, Bluetooth, both cameras with
 their two-stage button, torch, hardware video, sensors, vibration and sleep work, with SELinux enforcing. The
 animations are as smooth as those of the 950 XL, and 4K videos play on time. With a SIM (Iliad) there are 4G, mobile data,
-calls and messages. Without one the phone finds a cell for emergency calls. Settings tells how much charge the
-battery still holds, once the phone has seen a charge from half or less up to the top. The builds are in the
+calls and messages. Without one the phone finds a cell for emergency calls. The GPS gets a fix outdoors. Settings
+tells how much charge the battery still holds, once the phone has seen a charge from half or less up to the top. The
+builds are in the
 [releases](https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases).
 
-On that phone wireless charging starts and stops after a few seconds, and NFC sees a card and loses it.
+On that phone NFC sees a card and loses it. Wireless charging stops after a few seconds on one pad and stays on with
+another one.
 
-Not tried yet: the loudspeaker in a call, headsets, a real monitor or dock, GPS in the open air, the Google apps, the
-RM-1118 with its two SIM slots.
+Not tried yet: the loudspeaker in a call, headsets, a real monitor or dock, the Google apps, the RM-1118 with its two
+SIM slots.
 
 What differs from the 950 XL:
 
