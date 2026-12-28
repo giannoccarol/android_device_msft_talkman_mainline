@@ -41,7 +41,7 @@ Google Play without a Google account and without the Google apps. The browser is
 Android keeps the kernel log of the starts before this one, and gives it without root:
 
     adb shell dumpsys dropbox --print SYSTEM_LAST_KMSG > kmsg.txt
-    adb logcat -b kernel -d | grep power-on
+    adb shell "logcat -b kernel -d | grep power-on"
 
 The second line says why the phone was switched on and off the last time. Up to the build of 2026-12-27 the log has
 only warnings and errors, afterwards all the messages. It contains the serial number of the phone: send it in private.
